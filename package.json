@@ -1,6 +1,6 @@
 {
   "name": "dsh-groupchat",
-  "version": "0.10.3",
+  "version": "0.11.0",
   "private": true,
   "type": "module",
   "description": "给每个工程一个群聊：运行中的 AI 会话与人自动同群，@ 可唤醒离线会话、@创建成员 可新建成员。",
@@ -18,10 +18,13 @@
     "locale/*.json",
     "cordis.patch.yml",
     "lib/index.js",
-    "lib/client.js"
+    "lib/client.js",
+    "lib/host/*.js"
   ],
   "scripts": {
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "flows": "node scripts/flows.mjs",
+    "check": "node scripts/smoke.mjs && node scripts/flows.mjs"
   },
   "dsh": {
     "bundle": {

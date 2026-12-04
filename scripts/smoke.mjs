@@ -8,7 +8,10 @@
  *
  *   node scripts/smoke.mjs
  */
-import { apply, inject } from '../lib/index.js'
+import { readFileSync } from 'node:fs'
+import { apply, inject, CURRENT_VERSION } from '../lib/index.js'
+
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 
 const listeners = new Map()
 const tools = new Map()
@@ -100,6 +103,13 @@ for (const name of expectedEvents) {
 }
 
 if (!Array.isArray(inject) || !inject.includes('llm')) fail('inject must declare llm')
+
+// The update check compares the published version against CURRENT_VERSION, and
+// the tab decides "restart needed" from the same pair — so a stale constant
+// here is a wrong answer on screen, not a cosmetic mismatch.
+if (pkg.version !== CURRENT_VERSION) {
+  fail(`package.json is ${pkg.version} but CURRENT_VERSION is ${CURRENT_VERSION}`)
+}
 
 const decision = { kind: 'enter', messages: [] }
 const next = async () => decision
